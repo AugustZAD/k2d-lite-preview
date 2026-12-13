@@ -1,0 +1,57 @@
+{
+ "box": [
+  851,
+  844,
+  1104,
+  987
+ ],
+ "w": 253,
+ "h": 143,
+ "names": [
+  "vis_X",
+  "vis_B",
+  "vis_C",
+  "vis_D",
+  "vis_E",
+  "vis_F",
+  "emo_smile",
+  "emo_laugh",
+  "emo_smug",
+  "emo_surprised",
+  "emo_jito",
+  "emo_angry",
+  "emo_sad",
+  "emo_shy",
+  "emo_pale",
+  "emo_tight"
+ ],
+ "flowTile": [
+  127,
+  72
+ ],
+ "flowDown": 2,
+ "flowScale": 68.0,
+ "flowGrid": 16,
+ "sprGrid": [
+  4,
+  4
+ ],
+ "colorSharpen": 2.0,
+ "rest": {
+  "通常": "vis_X",
+  "閉じ目": "vis_X",
+  "にこ": "emo_smile",
+  "照れ": "emo_shy",
+  "笑顔": "emo_laugh",
+  "わーい": "emo_laugh",
+  "ウインク": "emo_laugh",
+  "にやり": "emo_smug",
+  "怒り": "emo_angry",
+  "ジト目": "emo_jito",
+  "ぎゅっ": "emo_tight",
+  "困り": "emo_sad",
+  "青ざめ": "emo_pale",
+  "びっくり": "emo_surprised"
+ },
+ "method": "Owen Mercer (v12 recipe, SZ=340 scaled) (opaque core + feathered skin ring + Lab skin match; flow gated to lip hulls); base v9: OpenCV DIS (MEDIUM, patch12 stride3, varRef10) on 4x supersampled grey, median5+gauss1.2, soft dilated-matte pin; 16 NB3 sprites (6 EN visemes + 4 open + 6 restrained closed emotion mouths), 16x16 flow, 2-hop refine, half-res pack"
+}

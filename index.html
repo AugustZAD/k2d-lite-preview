@@ -28,7 +28,7 @@ body.dlg #dialog{display:block}
 <div id="panel">
   <h1>K2D Lite · 轻量 2D 网格播放器</h1>
   <div class="sub">v20：Callum 试点，大衣 6 个姿势（站立+5 个动作）任意两两互切，统一走商业快切（0.10s 蓄力 + 0.12s 换层 + 0.12s 回稳）；抚额的手是前景层，盖在头发上。v14：Callum 只加载一次素体包（通用头 + 干净素体），大衣 / 军装是独立组件包，运行中原地切换不重载。v13（v11 整块实色羽化嘴）手机端定版：纯方案 A（NB3 嘴贴图 + 半分辨率 16×16 双向光流插帧 + 英文 Rhubarb 口型）；无鼠标跟随，自动轻微转头 + 呼吸 + 头发物理 + 眨眼。</div>
-  <div class="row"><button data-char="callum" style="flex-basis:30%">Callum</button><button data-char="soren" style="flex-basis:30%">Soren Hale</button><button data-char="lyra" style="flex-basis:30%">Lyra</button></div>
+  <div class="row"><button data-char="callum" style="flex-basis:22%">Callum</button><button data-char="owen" style="flex-basis:22%">Owen</button><button data-char="soren" style="flex-basis:22%">Soren</button><button data-char="lyra" style="flex-basis:22%">Lyra</button></div>
   <div style="margin-top:4px;opacity:.85">换装（原地热切换）</div>
   <div id="pose-row"><div id="pose-title" style="margin-top:4px;opacity:.85">姿势（商业快切 · 任意互切）</div><div class="row" id="pose-btns"></div></div><div class="row" id="outfit-row"><button data-outfit="base">素体 Base</button><button data-outfit="coat">贵族大衣 Coat</button><button data-outfit="battle">战损军装 Battle</button></div>
   <label>口型幅度 <b id="mampv">50%</b><input id="mamp" type="range" min="0.3" max="1" step="0.05" value="0.5"></label>
@@ -45,5 +45,5 @@ body.dlg #dialog{display:block}
 <div id="perf">loading…</div>
 <div id="dialog"><div class="name">…</div><div class="txt" id="dlgtxt"></div></div>
 <div id="err"></div>
-<script type="module" src="app.js?v=20b"></script>
+<script type="module" src="app.js?v=21b"></script>
 </body></html>

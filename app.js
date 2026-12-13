@@ -1,7 +1,8 @@
-import { createK2DEngine } from './k2d/engine.js?v=20';
+import { createK2DEngine } from './k2d/engine.js?v=21';
 // v12: Callum Raine (default) / Soren Hale / Lyra. v9: multi-character (pure scheme A). Switching reloads with ?char=..., so each character gets a fresh engine.
 const CHARS = {
   callum: { name: 'Callum Raine', k2d: './callum_base_lite.k2d', outfits: { coat: './callum_outfit_coat.k2dpart', battle: './callum_outfit_battle.k2dpart' }, poses: { folded: './callum_pose_coat_arms_folded.k2dpart', forehead: './callum_pose_coat_forehead.k2dpart', palm: './callum_pose_coat_palm.k2dpart', shrug: './callum_pose_coat_shrug.k2dpart', raise: './callum_pose_coat_raise.k2dpart' }, defaultOutfit: 'coat', flow: './callum_mouth_flow.json', vis: './callum_mouth_vis.webp', flowPng: './callum_mouth_flow.webp', visemes: './audio/callum_visemes.json', color: '#4a7fa0' },
+  owen: { name: 'Owen Mercer', k2d: './owen_base_lite.k2d', outfits: { trench: './owen_outfit_trench.k2dpart', white: './owen_outfit_white.k2dpart', rain: './owen_outfit_rain.k2dpart' }, poses: {trench_rubbing_neck: './owen_pose_trench_rubbing_neck.k2dpart', trench_head_tilted: './owen_pose_trench_head_tilted.k2dpart', white_head_tilted: './owen_pose_white_head_tilted.k2dpart', rain_hanging_head: './owen_pose_rain_hanging_head.k2dpart', rain_rubbing_neck: './owen_pose_rain_rubbing_neck.k2dpart', rain_head_tilted: './owen_pose_rain_head_tilted.k2dpart'}, defaultOutfit: 'trench', flow: './owen_mouth_flow.json', vis: './owen_mouth_vis.webp', flowPng: './owen_mouth_flow.webp', visemes: './audio/owen_visemes.json', color: '#8a6a4a' },
   soren: { name: 'Soren Hale', k2d: './soren_lite.k2d', flow: './soren_mouth_flow.json', vis: './soren_mouth_vis.webp', flowPng: './soren_mouth_flow.webp', visemes: './audio/soren_visemes.json', color: '#3f6fa8' },
   lyra:  { name: 'Lyra', k2d: './lyra_lite_v5.k2d', flow: './lyra_mouth_flow.json', vis: './lyra_mouth_vis.webp', flowPng: './lyra_mouth_flow.png', visemes: './audio/lyra_visemes.json', color: '#b24c7a' },
 };
@@ -48,7 +49,7 @@ function mergeOutfits(baseBuf, parts) {
   for (const buf of parts) {
     const P = parseK2D(buf);
     if (P.meta.kind === 'seq') meta.seqInfo = { frames: P.meta.frames, bytes: buf.byteLength, texture: P.meta.texture, source: P.meta.source };
-    else if (P.meta.kind === 'pose') poses[P.meta.pose] = { outfit: P.meta.outfit, label: P.meta.label, hand: P.meta.handAnchored || 0.56, headGain: P.meta.headGain || 1, order: P.meta.order || (P.meta.pose === 'folded' ? 2 : 9), bytes: buf.byteLength };
+    else if (P.meta.kind === 'pose') poses[P.meta.pose] = { outfit: P.meta.outfit, label: P.meta.label, hand: P.meta.handAnchored || 0.56, headGain: P.meta.headGain || 1, headRoll: P.meta.headRoll || 0, headPitch: P.meta.headPitch || 0, order: P.meta.order || (P.meta.pose === 'folded' ? 2 : 9), bytes: buf.byteLength };
     else outfits[P.meta.outfit] = { label: P.meta.label, hides: P.meta.hides || [], bytes: buf.byteLength };
     for (const L of P.meta.layers) { const L2 = Object.assign({}, L, { off: L.off + off, outfit: P.meta.outfit }); (L.slot === 'behindNeck' ? behind : L.slot === 'fg' ? front : ins).push(L2); }
     chunks.push(P.payload); off += P.payload.byteLength;
@@ -75,23 +76,23 @@ async function main() {
   fitCanvas();
   const loadImg = (u) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('load ' + u)); im.src = u; });
   const [resp, fmeta, sprImg, flowImg] = await Promise.all([
-    fetch(CH.k2d + '?v=20'),
-    fetch(CH.flow + '?v=20').then((r) => r.json()),
-    loadImg(CH.vis + '?v=20'),
-    loadImg(CH.flowPng + '?v=20'),
+    fetch(CH.k2d + '?v=21'),
+    fetch(CH.flow + '?v=21').then((r) => r.json()),
+    loadImg(CH.vis + '?v=21'),
+    loadImg(CH.flowPng + '?v=21'),
   ]);
   let buf = await resp.arrayBuffer();
   S.k2dBytes = buf.byteLength;
   if (CH.outfits) {
     const keys = Object.keys(CH.outfits);
     const pkeys = Object.keys(CH.poses || {});
-    const parts = await Promise.all(keys.concat(pkeys).map((k) => fetch((CH.outfits[k] || CH.poses[k]) + '?v=20').then((r) => r.arrayBuffer())));
+    const parts = await Promise.all(keys.concat(pkeys).map((k) => fetch((CH.outfits[k] || CH.poses[k]) + '?v=21').then((r) => r.arrayBuffer())));
     S.baseBytes = buf.byteLength; S.outfitBytes = parts.map((b) => b.byteLength);
     S.k2dBytes = buf.byteLength + parts.reduce((a, b) => a + b.byteLength, 0);
     buf = mergeOutfits(buf, parts);
   }
   S.flowBytes = 0;
-  for (const u of [CH.vis + '?v=20', CH.flowPng + '?v=20', CH.flow + '?v=20']) {
+  for (const u of [CH.vis + '?v=21', CH.flowPng + '?v=21', CH.flow + '?v=21']) {
     try { const r = await fetch(u); S.flowBytes += (await r.arrayBuffer()).byteLength; } catch (e) {}
   }
   const eng = await createK2DEngine(cv, { bundleBytes: buf, query: q, preserveDrawingBuffer: q.has('test'), mouthMode: 'flow',
@@ -100,6 +101,12 @@ async function main() {
   S.engineId = (window.__engCount = (window.__engCount || 0) + 1);
   // ---- v14 outfit hot-swap (in place) ----
   S.outfit = 'base'; S.swaps = 0;
+  // v21: outfit buttons are generated per character from its outfit packs (素体 + every outfit), so Callum / Owen each get their own row.
+  if (CH.outfits) {
+    const row = document.getElementById('outfit-row'), om = eng.model.outfits || {};
+    row.innerHTML = '';
+    for (const k of ['base'].concat(Object.keys(CH.outfits))) { const b = document.createElement('button'); b.dataset.outfit = k; b.textContent = k === 'base' ? '素体 Base' : ((om[k] || {}).label || k); row.appendChild(b); }
+  }
   const outfitBtns = document.querySelectorAll('[data-outfit]');
   const setOutfit = (k) => {
     const meta = eng.model.outfits || {};
@@ -132,6 +139,8 @@ async function main() {
   S.posesOf = posesOf;
   const handOf = (p) => p === 'stand' || !POSES[p] ? 1 : POSES[p].hand;
   const gainOf = (p) => p === 'stand' || !POSES[p] ? 1 : (POSES[p].headGain || 1);
+  const rollOf = (p) => p === 'stand' || !POSES[p] ? 0 : (POSES[p].headRoll || 0);
+  const pitchOf = (p) => p === 'stand' || !POSES[p] ? 0 : (POSES[p].headPitch || 0);
   const PRE = 0.10, CORE = 0.12, POST = 0.12, TOT = PRE + CORE + POST;
   S.trTotal = TOT;
   const cut = (x) => ({ n: ss(0, 0.5, x), o: 1 - ss(0.25, 0.8, x) });   // new layer in early, old leaves fast: (1-n)(1-o) leak ~1%
@@ -158,6 +167,9 @@ async function main() {
     S.alpha = A;
     eng.user.body = has ? lerp(handOf(from), handOf(to), mix) : 1;
     S.gainMul = has ? lerp(gainOf(from), gainOf(to), mix) : 1;
+    S.poseRoll = has ? lerp(rollOf(from), rollOf(to), mix) : 0;      // v21: pose head angle (deg) carried by the shared rig head
+    S.posePitch = has ? lerp(pitchOf(from), pitchOf(to), mix) : 0;
+    eng.head.body.poseRoll = S.poseRoll * Math.PI / 180;
   };
   const steady = () => { const A = {}; A[S.pose] = 1; applyAlpha(A, S.pose, S.pose, 1); };
   const markBtns = () => { for (const b of poseBox.querySelectorAll('button')) b.classList.toggle('on', b.dataset.pose === S.pose); };
@@ -276,7 +288,7 @@ async function main() {
   if (q.get('frame') === 'half') $('b-frame').click();
 
   // ---- speech: REAL English Lyra TTS + Rhubarb Lip Sync viseme timeline ----
-  const VIS = await (await fetch(CH.visemes + '?v=20')).json();
+  const VIS = await (await fetch(CH.visemes + '?v=21')).json();
   const lines = VIS.lines;
   // v4 short-cue smoothing: Rhubarb cues shorter than 75 ms (fast consonant flickers) are absorbed into the
   // neighbouring longer cue, so the mouth doesn't twitch back and forth on rapid consonants.
@@ -319,7 +331,7 @@ async function main() {
   vbtn.onclick = () => {
     if (S.voice) { stopVoice(); return; }
     const ln = lines[S.lineIdx % lines.length]; S.lineIdx++;
-    const audio = new Audio(ln.src + '?v=20');
+    const audio = new Audio(ln.src + '?v=21');
     audio.preservesPitch = true; audio.playbackRate = S.speed || 1;
     S.voice = { ln, audio };
     audio.onended = () => { if (S.voice && S.voice.audio === audio) stopVoice(); };
@@ -427,7 +439,7 @@ async function main() {
       if (t > 0.9) S.nodT = -1; else nod = Math.sin(t / 0.9 * Math.PI * 2) * Math.sin(t / 0.9 * Math.PI) * 16;
     }
     T.yaw = clamp(mx * 30, -30, 30);
-    T.pitch = clamp(-my * 22 - nod - S.nudge.pitch, -25, 25);
+    T.pitch = clamp(-my * 22 - nod - S.nudge.pitch - (S.posePitch || 0), -25, 25);
     T.roll = clamp(mx * 8 + (S.tilt ? 13 : 0) + S.nudge.roll, -25, 25);
     T.bodyX = clamp(mx * 0.35, -1, 1);
     T.gazeX = clamp(mx * 0.9, -1, 1);

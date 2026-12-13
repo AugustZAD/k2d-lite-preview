@@ -850,17 +850,20 @@ export function createHead3D(model, layers, tune, q = new URLSearchParams()) {
       const sgn = headRollDelta < 0 ? -1 : 1;
       headRollDelta = sgn * maxSameRoll * Math.tanh(Math.abs(headRollDelta) / Math.max(0.03, maxSameRoll));
     }
+    const poseRoll = body.poseRoll || 0;   // v21: pose-authored head angle, bypasses the same-direction rest-roll clamp
+    const userRoll = headRollDelta;
+    headRollDelta += poseRoll;
     const roll = pose.restRoll + headRollDelta + body.roll;
     pose.headRollDelta = headRollDelta;
     pose.sinY = Math.sin(yaw); pose.cosY = Math.cos(yaw);
     pose.sinP = Math.sin(pitch); pose.cosP = Math.cos(pitch);
     pose.tiltT = tune.headTilt * TILT_K * pose.sinP * pose.sinY;
     pose.sr = Math.sin(roll); pose.cr = Math.cos(roll);
-    const clumpRoll1 = pose.restRoll + headRollDelta * 0.3 + body.roll;
+    const clumpRoll1 = pose.restRoll + userRoll * 0.3 + poseRoll * 0.9 + body.roll;
     pose.clumpC1 = Math.cos(clumpRoll1); pose.clumpS1 = Math.sin(clumpRoll1);
-    const hairRoll1 = pose.restRoll + headRollDelta * 0.2 + body.roll;
+    const hairRoll1 = pose.restRoll + userRoll * 0.2 + poseRoll * 0.85 + body.roll;
     pose.hairC1 = Math.cos(hairRoll1); pose.hairS1 = Math.sin(hairRoll1);
-    const neckRoll = headRollDelta + body.roll;
+    const neckRoll = userRoll + poseRoll * 0.85 + body.roll;
     pose.neckCr = Math.cos(neckRoll); pose.neckSr = Math.sin(neckRoll);
     pose.down = clamp((-safePitchDeg / 25) * tune.downMax / 31, 0, 1);
 
