@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>K2D Lite v20 · Callum 试点：全套姿势商业快切 / Soren / Lyra</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:13px -apple-system,"PingFang SC",sans-serif;color:#eef}
+#stage{position:fixed;inset:0;transition:background .3s}
+body.bg-dark #stage{background:radial-gradient(ellipse at 50% 35%,#2b3550,#0e1220 70%)}
+body.bg-light #stage{background:radial-gradient(ellipse at 50% 35%,#ffffff,#dfe5ef 75%)}
+body.bg-game #stage{background:#223 url(bg_game.webp) center/cover no-repeat}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;left:12px;top:12px;width:250px;padding:12px;border-radius:14px;background:rgba(14,18,30,.82);backdrop-filter:blur(6px);box-shadow:0 4px 20px rgba(0,0,0,.35);z-index:5}
+#panel h1{font-size:14px;margin:0 0 8px}#panel .sub{opacity:.65;font-size:11px;margin-bottom:10px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{flex:1 1 auto;padding:7px 9px;border:0;border-radius:9px;background:#2c3650;color:#eef;cursor:pointer;font:inherit}
+button.on{background:#5a7cff;color:#fff}button:hover{filter:brightness(1.15)}
+label{display:block;margin-top:6px;opacity:.9}input[type=range]{width:100%}
+#perf-btn{position:fixed;right:12px;top:12px;padding:6px 12px;border:0;border-radius:10px;background:rgba(14,18,30,.82);color:#eef;cursor:pointer;font:12px -apple-system,"PingFang SC",sans-serif;z-index:6;backdrop-filter:blur(6px)}#perf-btn.on{background:#5a7cff}#perf{position:fixed;right:12px;top:46px;max-width:340px;padding:10px 12px;border-radius:12px;background:rgba(10,14,24,.84);font:11.5px ui-monospace,Menlo,monospace;line-height:1.55;z-index:5;white-space:pre-wrap;word-break:break-word;display:none}#perf.show{display:block}
+#dialog{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(760px,92vw);padding:16px 22px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(28,22,48,.88),rgba(14,12,28,.92));border:1px solid rgba(255,220,240,.35);box-shadow:0 8px 30px rgba(0,0,0,.45);z-index:4;display:none}
+#dialog .name{display:inline-block;margin:-30px 0 6px;padding:4px 14px;border-radius:10px;background:#b24c7a;color:#fff;font-weight:600}
+#dialog .txt{font-size:16px;line-height:1.6;color:#fff}
+body.dlg #dialog{display:block}
+#err{position:fixed;left:50%;top:40%;transform:translateX(-50%);color:#f88;z-index:9}
+.row.ex button{flex:1 1 22%;padding:6px 4px;font-size:12px}
+#panel{max-height:calc(100vh - 24px);overflow:auto}
+</style></head>
+<body class="bg-dark">
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="panel">
+  <h1>K2D Lite · 轻量 2D 网格播放器</h1>
+  <div class="sub">v20：Callum 试点，大衣 6 个姿势（站立+5 个动作）任意两两互切，统一走商业快切（0.10s 蓄力 + 0.12s 换层 + 0.12s 回稳）；抚额的手是前景层，盖在头发上。v14：Callum 只加载一次素体包（通用头 + 干净素体），大衣 / 军装是独立组件包，运行中原地切换不重载。v13（v11 整块实色羽化嘴）手机端定版：纯方案 A（NB3 嘴贴图 + 半分辨率 16×16 双向光流插帧 + 英文 Rhubarb 口型）；无鼠标跟随，自动轻微转头 + 呼吸 + 头发物理 + 眨眼。</div>
+  <div class="row"><button data-char="callum" style="flex-basis:30%">Callum</button><button data-char="soren" style="flex-basis:30%">Soren Hale</button><button data-char="lyra" style="flex-basis:30%">Lyra</button></div>
+  <div style="margin-top:4px;opacity:.85">换装（原地热切换）</div>
+  <div id="pose-row"><div id="pose-title" style="margin-top:4px;opacity:.85">姿势（商业快切 · 任意互切）</div><div class="row" id="pose-btns"></div></div><div class="row" id="outfit-row"><button data-outfit="base">素体 Base</button><button data-outfit="coat">贵族大衣 Coat</button><button data-outfit="battle">战损军装 Battle</button></div>
+  <label>口型幅度 <b id="mampv">50%</b><input id="mamp" type="range" min="0.3" max="1" step="0.05" value="0.5"></label>
+  <label>插帧柔和度 <b id="fsoftv">1.0×</b><input id="fsoft" type="range" min="0.6" max="2.2" step="0.1" value="1.0"><span style="display:flex;justify-content:space-between;font-size:11px;opacity:.7"><span>0.6× 利落</span><span>1.0× 默认</span><span>2.2× 超丝滑</span></span></label>
+  <div class="row"><button data-speed="0.5">0.5× 慢放</button><button data-speed="1" class="on">1× 正常</button></div>
+  <div class="row"><button id="b-voice" style="flex-basis:100%;background:#7a3e8e">▶ 试听英文配音（真口型）</button></div>
+  <div class="row"><button id="b-talk">说话（静音）</button><button id="b-nod">点头</button><button id="b-tilt">歪头</button></div>
+  <div style="margin-top:8px;opacity:.85">表情（live2d-forge 内置 14 种）</div>
+  <div class="row ex"><button data-expr="通常" class="on">默认</button><button data-expr="にこ">微笑</button><button data-expr="笑顔">笑眼</button><button data-expr="わーい">开心</button><button data-expr="にやり">坏笑</button><button data-expr="ウインク">Wink</button><button data-expr="閉じ目">闭眼</button><button data-expr="びっくり">惊讶</button><button data-expr="ジト目">半睁眼</button><button data-expr="怒り">生气</button><button data-expr="困り">委屈</button><button data-expr="照れ">害羞</button><button data-expr="青ざめ">哭丧</button><button data-expr="ぎゅっ">紧闭眼</button></div>
+  <div class="row"><button data-bg="dark" class="on">深色</button><button data-bg="light">浅色</button><button data-bg="game">游戏场景</button></div>
+  <div class="row"><button id="b-dlg">游戏对话框</button><button id="b-frame">半身</button><button id="b-wire">网格线框</button></div>
+</div>
+<button id="perf-btn" onclick="const p=document.getElementById('perf');p.classList.toggle('show');this.classList.toggle('on',p.classList.contains('show'));">参数</button>
+<div id="perf">loading…</div>
+<div id="dialog"><div class="name">…</div><div class="txt" id="dlgtxt"></div></div>
+<div id="err"></div>
+<script type="module" src="app.js?v=20b"></script>
+</body></html>
