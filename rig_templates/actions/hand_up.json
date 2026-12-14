@@ -1,0 +1,4 @@
+{
+  "duration": 1.1, "requires": ["palmPose"], "mix": "endpoint",
+  "curves": {"arm": [[0,0],[0.34,1],[0.76,1],[1.1,0]]}
+}

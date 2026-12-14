@@ -16,10 +16,23 @@ void main(){
 const FS = `#version 300 es
 precision mediump float;
 in vec2 vUV;
-uniform sampler2D uTex;
+uniform sampler2D uTex, uNext;
 uniform sampler2D uMask;
-uniform vec4 uSel1, uSel2, uTintAlpha, uParams; // params: x=mode y=invFace z=screenSpaceTex
+uniform vec4 uSel1, uSel2, uTintAlpha, uParams; // params: x=mode y=invFace z=screenSpaceTex w=frame mix
 uniform vec2 uRes;
+uniform vec4 uJoints[4]; // elbows then wrists, xy = UV, zw = displacement
+vec3 armMotion(vec4 elbow, vec4 wrist, float t) {
+  vec2 start = elbow.xy + t * elbow.zw;
+  vec2 delta = wrist.zw - elbow.zw;
+  vec2 axis = wrist.xy + t * wrist.zw - start;
+  vec2 side = vec2(-axis.y, axis.x);
+  vec2 p = vUV - start;
+  vec2 local = vec2(dot(p, axis), dot(p, side)) / dot(axis, axis);
+  float radius = length(p - axis * clamp(local.x, 0.0, 1.32));
+  vec2 motion = elbow.zw + clamp(local.x, 0.0, 1.4) * delta
+    + local.y * vec2(-delta.y, delta.x);
+  return vec3(motion, 1.0 - smoothstep(.068, .127, radius));
+}
 out vec4 o;
 void main(){
   vec2 scr = gl_FragCoord.xy / uRes;          // GL screen uv (y up) == mask texture uv
@@ -39,7 +52,18 @@ void main(){
     o = vec4(uTintAlpha.rgb * a, a);
     return;
   }
-  vec4 c = texture(uTex, uParams.z > 0.5 ? scr : vUV);   // premultiplied
+  vec4 c;
+  if (uParams.w > 0.0) {
+    float t = uParams.w;
+    vec3 left = armMotion(uJoints[0], uJoints[2], t);
+    vec3 right = armMotion(uJoints[1], uJoints[3], t);
+    vec2 flow = mix(right.xy * right.z, left.xy, left.z);
+    // Keep joints moving continuously. Shorten the dissolve where fingers change shape.
+    float blend = smoothstep(.23, .77, t);
+    c = mix(texture(uTex, vUV - t * flow), texture(uNext, vUV + (1.0 - t) * flow), blend);
+  } else {
+    c = texture(uTex, uParams.z > 0.5 ? scr : vUV);
+  }
   c = vec4(c.rgb * uTintAlpha.rgb, c.a);
   if (mode > 1.5) { float a = c.a * alpha; o = vec4(a); return; }   // mask write
   float f = 1.0;
@@ -68,8 +92,8 @@ export async function createWebGLRenderer(canvas, opts = {}) {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
   const U = {};
-  for (const n of ['uView', 'uTex', 'uMask', 'uSel1', 'uSel2', 'uTintAlpha', 'uParams', 'uRes']) U[n] = gl.getUniformLocation(prog, n);
-  gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uMask, 1);
+  for (const n of ['uView', 'uTex', 'uNext', 'uJoints', 'uMask', 'uSel1', 'uSel2', 'uTintAlpha', 'uParams', 'uRes']) U[n] = gl.getUniformLocation(prog, n);
+  gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uMask, 1); gl.uniform1i(U.uNext, 2);
   gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND);
 
   const stats = { drawCalls: 0, tris: 0, verts: 0, passes: 0, textures: 0, texBytes: 0, meshes: 0 };
@@ -187,11 +211,18 @@ export async function createWebGLRenderer(canvas, opts = {}) {
     else if (b === 'add') { gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE); }
     else if (b === 'max') { gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); }
   }
-  function issue(mesh, tex, view4, sel1, sel2, tint, alpha, mode, invFace, scrTex) {
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, blackTex.tex);
+  gl.activeTexture(gl.TEXTURE0);
+  function issue(mesh, tex, view4, sel1, sel2, tint, alpha, mode, invFace, scrTex, next, mix, joints) {
+    if (next && joints) {
+      gl.uniform4fv(U.uJoints, joints);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, next.tex);
+    }
     gl.uniform4fv(U.uView, view4);
     gl.uniform4fv(U.uSel1, sel1); gl.uniform4fv(U.uSel2, sel2);
     gl.uniform4f(U.uTintAlpha, tint[0], tint[1], tint[2], alpha);
-    gl.uniform4f(U.uParams, mode, invFace, scrTex ? 1 : 0, 0);
+    gl.uniform4f(U.uParams, mode, invFace, scrTex ? 1 : 0, next && joints ? mix : 0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex.tex);
     gl.bindVertexArray(mesh.vao);
     gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
@@ -229,7 +260,7 @@ export async function createWebGLRenderer(canvas, opts = {}) {
     const sel2 = inLayer ? NONE_MASK : (o.sel2 || NONE_MASK);
     const multiply = !!o.multiply;
     setBlend(inLayer ? 'add' : multiply ? 'multiply' : 'premul');
-    issue(mesh, tex, o.view || currentView, sel1, sel2, o.tint || ONE_TINT, alpha, multiply && !inLayer ? 1 : 0, !inLayer && o.excludeFace ? 1 : 0, !!o.scrTex);
+    issue(mesh, tex, o.view || currentView, sel1, sel2, o.tint || ONE_TINT, alpha, multiply && !inLayer ? 1 : 0, !inLayer && o.excludeFace ? 1 : 0, !!o.scrTex, o.nextTex, o.frameMix, o.armFlow);
     if (api.wire && mesh !== fsQuad && !o.scrTex) wireList.push(mesh);
   }
   const wireList = [];

@@ -1,0 +1,27 @@
+{
+  "outfits": {
+    "base": {
+      "upperBody": {
+        "neck": [
+          575,
+          324
+        ],
+        "shoulderL": [
+          319,
+          421
+        ],
+        "shoulderR": [
+          837,
+          385
+        ],
+        "chest": [
+          580,
+          530
+        ],
+        "waistY": 766,
+        "shoulderWidth": 518,
+        "amp": 0.94
+      }
+    }
+  }
+}

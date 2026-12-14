@@ -1,0 +1,4 @@
+{
+  "base": "wrist_wave", "requires": ["palmPose"],
+  "curves": {"tilt": [[0,0],[0.43,1],[1.12,1],[1.6,0]]}
+}

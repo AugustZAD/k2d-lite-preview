@@ -1,4 +1,4 @@
-import { clamp, lerp, sstep, DEG, TAU, smoother } from './head3d_k2d.js?v=16';
+import { clamp, lerp, sstep, DEG, TAU, smoother } from './head3d_k2d.js?v=23';
 
 export const FIXED_DT = 1 / 240;
 

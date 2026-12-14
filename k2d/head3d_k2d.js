@@ -24,7 +24,11 @@ export function createHead3D(model, layers, tune, q = new URLSearchParams()) {
   const PY = eyeMidY + 0.04 * FACE_H;
   const CHIN_X = typeof FACE_ROWS.chinX === 'number' ? FACE_ROWS.chinX : HX;
   const PIV = [CHIN_X, CHIN_Y - 0.025 * FACE_H];
-  const BODY_BOTTOM = model.yMax || (model.size ? model.size[1] : CHIN_Y + 1.2 * FACE_H);
+  // v22: full-body sprites (model.frame) keep the bust-era body physics by pivoting at bodyPivotY (hips); everything below
+  // the pivot (legs/feet/coat hem) stays planted (rotation fades out over legBand). Bust models have no bodyPivotY -> unchanged.
+  const BODY_PIVOT = typeof model.bodyPivotY === 'number' ? model.bodyPivotY : 0;
+  const BODY_BOTTOM = BODY_PIVOT || model.yMax || (model.size ? model.size[1] : CHIN_Y + 1.2 * FACE_H);
+  const LEG_BAND = BODY_PIVOT ? Math.max(1, model.legBand || 420) : 0;
   const BODY_SPAN = Math.max(200 * S, BODY_BOTTOM - CHIN_Y);
   const EDGE_BAND = 44 * S;
 
@@ -319,13 +323,38 @@ export function createHead3D(model, layers, tune, q = new URLSearchParams()) {
   function bodyT(x, y, out) {
     const k = clamp((BODY_BOTTOM - y) / Math.max(1, BODY_SPAN), 0, 1.3);
     const dx = x - HX, dy = y - BODY_BOTTOM;
-    const cr = body.cr, sr = body.sr;
+    let cr = body.cr, sr = body.sr;
+    if (LEG_BAND && dy > 0) { const a = body.roll * (1 - sstep(0, LEG_BAND, dy)); cr = Math.cos(a); sr = Math.sin(a); }
     const sx = body.sway * 0.18 * S * Math.min(k, 1) + (body.xfX || 0) * Math.min(k, 1);   // v16: pose-switch shoulder sway
     // Rigid torso/belly: vertical bounce translates whole upper body cleanly from anchored feet.
     const bounceLift = body.bounceY * Math.min(k, 1) + (body.xfY || 0) * Math.min(k, 1);   // v16: pose-switch body dip (+up)
-    const breathLift = body.breath * 6 * S * k;
-    out[0] = HX + dx * cr - dy * sr + sx + dx * 0.003 * body.breath * k;
+    const upper = body.upper;
+    const breath = body.breath * (1 - (upper?.idleDamp || 0));
+    const breathLift = breath * 6 * S * k;
+    out[0] = HX + dx * cr - dy * sr + sx + dx * 0.003 * breath * k;
     out[1] = BODY_BOTTOM + dx * sr + dy * cr - breathLift - body.act * S * Math.min(k, 1) - bounceLift - body.sh * S * Math.min(Math.abs(dx) / (600 * S), 1.0) * Math.min(k, 1) * 0.5;
+    if (upper && y < upper.mesh.waist) {
+      const {neck, left, right, chest, waist, width} = upper.mesh;
+      const shoulder = x < neck[0] ? left : right;
+      const outer = sstep(width * .09, Math.abs(shoulder[0] - neck[0]), Math.abs(x - neck[0]));
+      const band = sstep(neck[1] - width * .16, shoulder[1], y);
+      const fade = 1 - sstep(chest[1], waist, y);
+      const torso = fade * sstep(neck[1] - width * .08, chest[1], y);
+      const {scale, amp} = upper.mesh;
+      // Carry the shoulder cap and upper sleeve together, easing out toward the elbow.
+      // Keep the neckline fixed. Shrug distances are authored in source pixels.
+      if (upper.liftPx) {
+        const reach = Math.abs(shoulder[0] - neck[0]);
+        const sleeve = sstep(.22 * reach, .84 * reach, Math.abs(x - neck[0]))
+          * sstep(neck[1] - .20 * width, shoulder[1] - .06 * width, y)
+          * (1 - sstep(chest[1] + .06 * width, waist, y));
+        const lift = upper.liftPx * scale * amp * sleeve;
+        out[1] -= lift;
+        out[0] += (x < neck[0] ? 1 : -1) * .14 * lift;
+      }
+      out[1] -= amp * width * ((upper.shoulder || 0) * outer * band * fade + (upper.chest || 0) * torso);
+      out[0] += (x - chest[0]) * (upper.expand || 0) * torso * amp;
+    }
   }
 
   function dressHemT(x, y, out) {

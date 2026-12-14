@@ -1,5 +1,6 @@
-import { createWebGLRenderer } from './k2d-webgl-renderer.js';
-import { clamp, lerp, sstep, TAU, smoother, createHead3D } from './head3d_k2d.js?v=16';
+import { bindRig, defaultMotion, sample as rigSample } from './rig_player.js?v=35nic105e';
+import { createWebGLRenderer } from './k2d-webgl-renderer.js?v=35nic105e';
+import { clamp, lerp, sstep, TAU, smoother, createHead3D } from './head3d_k2d.js?v=35nic105e';
 import { createHairInertiaPhysics } from './hair_inertia_k2d.js';
 import { createLimbPhysics } from './limb_physics_k2d.js';
 import { createActingDirector } from './acting_director.js';
@@ -143,7 +144,7 @@ export async function createK2DEngine(canvas, opts = {}) {
     await Promise.all(LAYERS.map(async (L) => {
       const slice = bundle.bytes.subarray(bundle.payloadBase + L.off, bundle.payloadBase + L.off + L.len);
       const blob = new Blob([slice], { type: L.mime || 'image/webp' });
-      const bmp = await createImageBitmap(blob);
+      const bmp = await createImageBitmap(blob, ...(L.sourceRect || []));
       bitmaps.push(bmp);
       L.img = bmp;
     }));
@@ -1461,6 +1462,14 @@ export async function createK2DEngine(canvas, opts = {}) {
     const p = classify(L);
     if (!p) return null;
     p.L = L;
+    // Bind a rig cutout in model space before the usual body/neck deformation.
+    if (L.rigMap) {
+      const follow = p.deform, point = [0, 0];
+      p.deform = (x, y, out) => {
+        L.rigMap(x, y, point);
+        follow(point[0], point[1], out);
+      };
+    }
     p.mesh = gpu.gridMesh(L, p.cell, p.maxDiv || 0);
     p.tex = gpu.makeTexture(L.img);
     p.alpha = p.alpha || ONE;
@@ -1468,6 +1477,67 @@ export async function createK2DEngine(canvas, opts = {}) {
     p.sel2 = p.sel2 || NONE;
     parts.push(p);
     return p;
+  }
+
+  function installRig(data, coat, countTexture, motion = defaultMotion) {
+    const rig = bindRig(data, coat);
+    rig.motion = motion;
+    installSequence(rig.layers, coat[0]);
+    for (const L of rig.layers) { countTexture(L); delete L.img; }
+    return rig;
+  }
+
+  function transitionMotion(to, u, m = defaultMotion) {
+    const {dipEnd, swayPeak, settleStart, dip, overshoot} = m;
+    const d = to === 'stand' ? -1 : 1;
+    const mix = 1 - (1 - u) ** m.ease;
+    const tail = clamp((u - settleStart) / (1 - settleStart), 0, 1);
+    const settle = (1 - tail) ** m.damping * Math.cos(m.reboundTurns * TAU * tail);
+    const y = u < dipEnd ? -dip * Math.sin(u / dipEnd * Math.PI / 2)
+      : u < settleStart ? lerp(-dip, overshoot, sstep(dipEnd, settleStart, u)) : overshoot * settle;
+    const sway = d * sstep(0, swayPeak, u) * (1 - m.counterSway * sstep(swayPeak, settleStart, u)) * settle;
+    return { mix, y, x:m.shift * sway, r:m.rotation * sway, rollDeg:m.roll * sway,
+      nodDeg:m.nod * Math.sin(Math.PI * clamp(u / settleStart, 0, 1)) };
+  }
+
+  // One clip clock for arm joints, endpoint layers and body/head targets.
+  function stepTransition(tr, dt, freeze, duration, cutMotion, applyAlpha) {
+    if (freeze == null) tr.t += dt;
+    const t = freeze ?? tr.t;
+    const {from, to, rig} = tr;
+    if (!tr.astra) return cutMotion(from, to, t);
+    const motion = transitionMotion(to, clamp(t / duration, 0, 1), rig?.motion);
+    if (!rig) return motion;
+    const {mix} = motion;
+    if (mix <= 0 || mix >= 1) {
+      applyAlpha({[mix <= 0 ? from : to]:1}, from, to, mix);
+    } else {
+      const [phase] = rigSample(rig.timeline, from === rig.from ? mix : 1 - mix);
+      const joints = rigSample(rig.curves, phase);
+      applyAlpha({[rig.to]:rig.finish ? sstep(...rig.finish, phase) : 0}, from, to, mix);
+      for (const update of rig.updates) update(phase, joints);
+    }
+    return motion;
+  }
+
+  // Install one decoded sequence atomically. Neighbour textures are local to this pack.
+  function installSequence(layers, before) {
+    const slot = draws.findIndex(d => d.p?.L === before);
+    if (slot < 0) throw new Error('Missing sequence draw slot');
+    const body = [], front = [];
+    let prev;
+    for (const L of layers) {
+      const p = addPart(L);
+      L.id = LAYERS.length;
+      LAYERS.push(L);
+      (L.slot === 'fg' ? front : body).push({ p });
+      if (Number.isInteger(L.astra)) {
+        if (prev) prev.nextTex = p.tex;
+        prev = p;
+      }
+    }
+    draws.splice(slot, 0, ...body);
+    draws.push(...front);
   }
 
   const enableCornealGloss = model.cornealGloss === true || (model.cornealGloss !== false && !byName['ハイライト1R']);
@@ -1989,6 +2059,8 @@ export async function createK2DEngine(canvas, opts = {}) {
       const a = (d.alpha ? d.alpha() : p.alpha() * (L.hidden && !p.diff ? 0 : 1)) * (L.opacity ?? 1);
       if (a <= 0.003) continue;
       gpu.drawMesh(p.mesh, p.tex, a, {
+        nextTex: L.frameMix ? p.nextTex : null,
+        frameMix: L.frameMix, armFlow: L.armFlow,
         multiply: L.blend === 'multiply',
         sel1: p.lashFree && tune.lash > 0 ? NONE : p.sel1,
         sel2: p.sel2,
@@ -2094,18 +2166,21 @@ export async function createK2DEngine(canvas, opts = {}) {
     }
   }
 
+  let frameDriver;
   let rafId = 0, lastRaf = 0, running = false;
   function loop(t) {
     if (!running) return;
     const dt = lastRaf ? Math.min((t - lastRaf) / 1000, 0.05) : 1 / 60;
     lastRaf = t;
+    frameDriver?.(t, dt);
     stepParams(dt, t);
     renderFrame(t, dt, false);
     rafId = requestAnimationFrame(loop);
   }
 
-  function start() {
+  function start(driver) {
     if (running) return;
+    frameDriver = driver;
     running = true;
     lastRaf = 0;
     rafId = requestAnimationFrame(loop);
@@ -2427,6 +2502,7 @@ export async function createK2DEngine(canvas, opts = {}) {
 
   return {
     model,
+    installSequence, installRig, stepTransition,
     modelName,
     gpu,
     head,
