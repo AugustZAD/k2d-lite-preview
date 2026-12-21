@@ -36,7 +36,7 @@ export function startStory({key, state, lines, storyLines, play, stop, show, que
   const beats = storyLines && storyLines.length === 6 ? storyLines : [open, lines[0], bridge, lines[1], change, end];
   const expressions = ['通常', 'ジト目', 'にこ', 'びっくり', '困り', 'にこ'];
   const secondLook = {callum:'battle', owen:'rain'}[key];
-  const initial = {pose:state.pose, outfit:state.outfit, expr:state.expr || '通常'};
+  const initial = {pose:state.pose, outfit:state.outfit, expr:state.explicitExpr};
   let index = -1, auto = false;
   function autoplay(on) {
     auto = on;

@@ -1,0 +1,25 @@
+{
+  "outfit": "original",
+  "binding": {
+    "upperBody": {
+      "neck": [
+        588,
+        383
+      ],
+      "shoulderL": [
+        447,
+        444
+      ],
+      "shoulderR": [
+        735,
+        444
+      ],
+      "chest": [
+        600,
+        559
+      ],
+      "waistY": 729,
+      "shoulderWidth": 288
+    }
+  }
+}

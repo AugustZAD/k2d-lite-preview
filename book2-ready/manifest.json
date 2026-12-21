@@ -1,0 +1,1388 @@
+{
+  "evan_lu": {
+    "outfits": {
+      "apartment_kitchen_apron": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "campus_rimless_courting": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "castle_fountain_evening": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "dawn_drive_blouson": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "gallery_collector_overcoat": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "gym_pickup_trench": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "hotel_lobby_tailoring": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "island_ivory_tuxedo": {
+        "poses": {
+          "head_tilted": "head_tilted",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "izakaya_cashmere_date": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "milan_velvet_cuban": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "rescue_storm_coat": {
+        "poses": {
+          "hand_half_raised": "hand_half_raised",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "jiahe_chen": {
+    "outfits": {
+      "city_lawyer_suit": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "lawrence_deville": {
+    "outfits": {
+      "academy_lecturer_doublebreasted": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "castle_barathea_evening": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "dawn_shadow_overcoat": {
+        "poses": {
+          "hand_half_raised": "hand_half_raised",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "florence_errand_trench": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "glasshouse_sharkskin_suit": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "island_auction_tuxedo": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "museum_herringbone_coat": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "night_pursuit_cashmere": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "palace_dinner_velvet": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "suite_midnight_lounge": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "suite_vested_command": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "pierre": {
+    "outfits": {
+      "evening_travel_coat": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "executive_aide_suit": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "zayn_wilson": {
+    "outfits": {
+      "boxing_gym_gear": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "palace_dinner_suit": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "street_sports_car_casual": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "chloe": {
+    "outfits": {
+      "auction_power_gown": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  },
+  "fred_castro": {
+    "outfits": {
+      "neapolitan_gala_suit": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "joel_berry": {
+    "outfits": {
+      "academy_heir_preppy": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "red_room_smock": {
+        "poses": {
+          "fist_clenched": "fist_clenched",
+          "stand": "stand",
+          "hands_in_pockets": "hands_in_pockets"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "lingyi_ye": {
+    "outfits": {
+      "seoul_soft_midi_dress": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  },
+  "liora_castro": {
+    "outfits": {
+      "island_evening_gown": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  },
+  "otto": {
+    "outfits": {
+      "gym_coach_kit": {
+        "poses": {
+          "arms_folded": "arms_folded",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "professor_adam": {
+    "outfits": {
+      "academy_scholar_tweed": {
+        "poses": {
+          "rubbing_neck": "rubbing_neck",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "castle_gala_tuxedo": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "shuxing_shen": {
+    "outfits": {
+      "spoiled_heir_casual": {
+        "poses": {
+          "small_shrug": "small_shrug",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "owen"
+  },
+  "sophia": {
+    "outfits": {
+      "florence_boho_chic": {
+        "poses": {
+          "hand_pressed_to_mouth": "hand_pressed_to_mouth",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  },
+  "shuyi_lin": {
+    "outfits": {
+      "florence_design_daily": {
+        "poses": {
+          "stand": "stand",
+          "wiping_tears": "wiping_tears"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "milan_club_chic": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  },
+  "ivy_shen": {
+    "outfits": {
+      "academy_curator_daily": {
+        "poses": {
+          "chin_raised": "chin_raised",
+          "palm_out": "palm_out",
+          "palm_to_chest": "palm_to_chest",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "apartment_cardigan_lounge": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "boxing_gym_kit": {
+        "poses": {
+          "chin_raised": "chin_raised",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "castle_vintage_gown": {
+        "poses": {
+          "chin_raised": "chin_raised",
+          "head_tilted": "head_tilted",
+          "stand": "stand",
+          "tucking_hair": "tucking_hair"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "florence_dawn_rebirth": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "gifted_couture_daydress": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "hotel_assistant_sharps": {
+        "poses": {
+          "arms_folded": "arms_folded",
+          "chin_raised": "chin_raised",
+          "hand_pressed_to_mouth": "hand_pressed_to_mouth",
+          "head_tilted": "head_tilted",
+          "palm_out": "palm_out",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "island_verdigris_gown": {
+        "poses": {
+          "arms_folded": "arms_folded",
+          "chin_raised": "chin_raised",
+          "head_tilted": "head_tilted",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "izakaya_date_knit": {
+        "poses": {
+          "chin_raised": "chin_raised",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "lakeside_pitch_tailoring": {
+        "poses": {
+          "chin_raised": "chin_raised",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "milan_club_corset": {
+        "poses": {
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "museum_confrontation_suit": {
+        "poses": {
+          "arms_folded": "arms_folded",
+          "chin_raised": "chin_raised",
+          "fist_clenched": "fist_clenched",
+          "palm_out": "palm_out",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "rain_alley_trench": {
+        "poses": {
+          "chin_raised": "chin_raised",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "suite_silk_nightwear": {
+        "poses": {
+          "stand": "stand",
+          "wiping_tears": "wiping_tears"
+        },
+        "pairs": [],
+        "errors": []
+      },
+      "ventino_sick_shirtdress": {
+        "poses": {
+          "fist_clenched": "fist_clenched",
+          "stand": "stand"
+        },
+        "pairs": [],
+        "errors": []
+      }
+    },
+    "expressions": [
+      "neutral_calm",
+      "soft_smile",
+      "warm_smile",
+      "bright_grin",
+      "polite_smile",
+      "forced_smile",
+      "forced_calm",
+      "masking_pain",
+      "tight_lipped",
+      "weary_smile",
+      "drained",
+      "hollow_stare",
+      "numb_blank",
+      "holding_back_tears",
+      "tearful",
+      "quiet_grief",
+      "bitter_smile",
+      "simmering_anger",
+      "cold_fury",
+      "glaring",
+      "clenched_jaw",
+      "guarded",
+      "wary_side_eye",
+      "suspicious_squint",
+      "nervous_tension",
+      "startled",
+      "panicked",
+      "flustered_blush",
+      "shy_blush",
+      "longing_gaze",
+      "tender_gaze",
+      "smitten_smile",
+      "teasing_smirk",
+      "playful_grin",
+      "wry_smile",
+      "deadpan",
+      "cold_dismissal",
+      "sneering",
+      "lost_in_thought",
+      "distant_gaze",
+      "avoiding_eyes",
+      "downcast",
+      "shocked_wide_eyes",
+      "stunned_blank",
+      "disbelief"
+    ],
+    "mouth": [
+      "vis_X",
+      "vis_B",
+      "vis_C",
+      "vis_D",
+      "vis_E",
+      "vis_F"
+    ],
+    "voice": "lyra"
+  }
+}
